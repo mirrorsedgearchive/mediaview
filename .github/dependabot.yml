@@ -1,5 +1,25 @@
 version: 2
+registries:
+  dhi:
+    type: docker-registry
+    url: "https://dhi.io"
+    username: ${{ secrets.DHI_AUTH_USER }}
+    password: ${{ secrets.DHI_AUTH_TOKEN }}
+    replaces-base: true
 updates:
+  - package-ecosystem: "docker"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    registries:
+      - "dhi"
+    open-pull-requests-limit: 2
+    labels:
+      - "dependencies"
+      - "docker"
+    commit-message:
+      prefix: "deps(docker)"
+
   - package-ecosystem: "npm"
     directory: "/client"
     schedule:
